@@ -1,6 +1,7 @@
 package mn.edu.must.sqat;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -33,7 +34,55 @@ class CalculatorTest {
         assertEquals(-4, calc.subtract(3, 7));
     }
 
-    // TODO (PR #1): multiply, divide-ын тестүүд нэмэх
-    //   - divide(10, 2) == 5
-    //   - divide(x, 0) -> IllegalArgumentException (assertThrows)
+    @Test
+    void multiplyPositive() {
+        assertEquals(12, calc.multiply(3, 4));
+    }
+
+    @Test
+    void multiplyZero() {
+        assertEquals(0, calc.multiply(0, Integer.MAX_VALUE));
+        assertEquals(0, calc.multiply(Integer.MIN_VALUE, 0));
+    }
+
+    @Test
+    void multiplyNegative() {
+        assertEquals(-12, calc.multiply(-3, 4));
+        assertEquals(12, calc.multiply(-3, -4));
+    }
+
+    @Test
+    void dividePositive() {
+        assertEquals(5, calc.divide(10, 2));
+    }
+
+    @Test
+    void divideTruncatesTowardZero() {
+        assertEquals(-3, calc.divide(-7, 2));
+        assertEquals(3, calc.divide(7, 2));
+    }
+
+    @Test
+    void divideNegativeDivisor() {
+        assertEquals(-3, calc.divide(7, -2));
+        assertEquals(3, calc.divide(-7, -2));
+    }
+
+    @Test
+    void divideZeroNumerator() {
+        assertEquals(0, calc.divide(0, 2));
+    }
+
+    @Test
+    void divideByOnePreservesBoundaries() {
+        assertEquals(Integer.MAX_VALUE, calc.divide(Integer.MAX_VALUE, 1));
+        assertEquals(Integer.MIN_VALUE, calc.divide(Integer.MIN_VALUE, 1));
+    }
+
+    @Test
+    void divideByZeroThrows() {
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> calc.divide(7, 0));
+        assertEquals("0-д хуваах боломжгүй", error.getMessage());
+        assertThrows(IllegalArgumentException.class, () -> calc.divide(0, 0));
+    }
 }

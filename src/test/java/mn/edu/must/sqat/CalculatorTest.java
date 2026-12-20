@@ -96,4 +96,31 @@ class CalculatorTest {
         assertEquals("0-д хуваах боломжгүй", error.getMessage());
         assertThrows(IllegalArgumentException.class, () -> calc.divide(0, 0));
     }
+
+    @Test
+    void percentOfCalculatesFractionalPercentage() {
+        assertEquals(12.5, calc.percentOf(1, 8), 1.0e-9);
+        assertEquals(150.0, calc.percentOf(3, 2), 1.0e-9);
+    }
+
+    @Test
+    void percentOfHandlesZeroDivisor() {
+        assertEquals(0.0, calc.percentOf(5, 0), 1.0e-9);
+        assertEquals(0.0, calc.percentOf(0, 0), 1.0e-9);
+    }
+
+    @Test
+    void percentOfHandlesSignedAndZeroValues() {
+        assertEquals(-25.0, calc.percentOf(-1, 4), 1.0e-9);
+        assertEquals(-25.0, calc.percentOf(1, -4), 1.0e-9);
+        assertEquals(25.0, calc.percentOf(-1, -4), 1.0e-9);
+        assertEquals(0.0, calc.percentOf(0, 4), 1.0e-9);
+    }
+
+    @Test
+    void percentOfAvoidsIntegerOverflow() {
+        assertEquals(100.0, calc.percentOf(Integer.MAX_VALUE, Integer.MAX_VALUE), 1.0e-9);
+        assertEquals(100.0, calc.percentOf(Integer.MIN_VALUE, Integer.MIN_VALUE), 1.0e-9);
+        assertEquals(214748364700.0, calc.percentOf(Integer.MAX_VALUE, 1), 1.0e-9);
+    }
 }

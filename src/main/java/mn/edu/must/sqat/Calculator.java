@@ -3,7 +3,7 @@ package mn.edu.must.sqat;
 /**
  * Лаб 15 — Энгийн тооны машин.
  *
- * <p>Бүх үйлдэл Java-ийн int тооцооллын дүрмийг ашиглана.</p>
+ * <p>Үндсэн дөрвөн үйлдэл Java-ийн int дүрмийг, percentOf нь double тооцооллыг ашиглана.</p>
  */
 public final class Calculator {
 
@@ -32,5 +32,13 @@ public final class Calculator {
             throw new IllegalArgumentException("0-д хуваах боломжгүй");
         }
         return a / b;
+    }
+
+    /** a нь b-ийн хэдэн хувь болохыг тооцно; b тэг үед 0.0 буцаана. */
+    public double percentOf(int a, int b) {
+        if (b == 0) {
+            return 0;
+        }
+        return a * 100.0 / b;
     }
 }

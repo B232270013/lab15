@@ -1,5 +1,9 @@
 # Лаб 15 — Git workflow, PR review, CI
 
+Овог нэр: **Б.Мөнгөншагай**
+
+Оюутны код: **B232270013**
+
 F.CSA313 Программ хангамжийн чанарын баталгаа ба тест (2026 намар)
 
 Maven төсөл: энгийн тооны машин + гурван хаалгатай CI.
@@ -24,3 +28,73 @@ mvn verify
 ## Review
 
 PR бүрийг `review-checklist.md`-ээр шалгана.
+
+## Ажлын орчны хувилбар
+
+```text
+openjdk version "17.0.21.1" 2026-11-17
+OpenJDK Runtime Environment (build 17.0.21.1+2)
+OpenJDK 64-Bit Server VM (build 17.0.21.1+2, mixed mode, sharing)
+Apache Maven 3.10.2 (61b8bc355f4c4325463c22aa9afe4e7811a290f8)
+Maven home: /usr/share/java/maven
+Java version: 17.0.21.1, vendor: Arch Linux, runtime: /usr/lib/jvm/java-17-openjdk
+Default locale: en, platform encoding: UTF-8, time zone: Asia/Ulaanbaatar
+OS name: "linux", version: "6.18.68-1-lts", arch: "amd64", family: "unix"
+```
+
+## Эхний шалгалт
+
+`results/mvn-verify-start.txt`: starter-ийг `origin/main`-аас тусдаа түр хавтаст
+хуулж, Checkstyle-ийг хасалгүй `clean verify` ажиллуулсан. 4 тест амжилттай,
+Checkstyle 0 зөрчилтэй, JaCoCo-ийн 80% босго давсан (`BUILD SUCCESS`).
+Өмнөх DNS алдааны гаралт `results/mvn-verify-start-blocked.txt`-д хэвээр хадгалагдсан.
+
+## Хэсэг 1 — main хамгаалалт
+
+Репозиторий: https://github.com/B232270013/lab15 (public).
+Main дээр PR шаардлагатай; `build` status check заавал амжилттай байх,
+branch шинэчлэгдсэн байх шаардлагатай. Хамгаалалт админд мөн үйлчилнэ.
+Force push болон branch устгахыг зөвшөөрөөгүй. Required approvals одоогоор 0;
+ганцаарчилсан хувилбарт автор өөрийн PR-ыг approve хийж чаддаггүй.
+
+Шууд push шалгахдаа `origin/main`-ийн tree-тэй ижил, нэмэлт түр commit
+үүсгэж main руу push оролдсон. Ажлын branch болон локал өөрчлөлтийг буцаагаагүй.
+`results/direct-push-rejected.txt` дахь бодит татгалзал:
+
+```text
+remote: error: GH006: Protected branch update failed for refs/heads/main.
+remote: - Changes must be made through a pull request.
+remote: - Required status check "build" is expected.
+```
+
+## Хэсэг 2 — multiply, divide
+
+`multiply` нь бүхэл тооны үржвэрийг, `divide` нь тэг рүү тасалсан бүхэл хуваалтыг
+буцаана. Тэг хуваарьт `IllegalArgumentException` шиднэ. Java-ийн `int`
+overflow дүрэм үйлчилнэ. Эерэг, сөрөг, тэг, таслагдах хуваалт, хязгаарын утга,
+тэгт хуваах алдааны замыг нийт 13 тестээр шалгасан.
+
+`results/mvn-verify-pr1.txt`: Checkstyle 0 зөрчил, Tests run: 13,
+Failures: 0, Errors: 0, Skipped: 0; `All coverage checks have been met`,
+`BUILD SUCCESS`. Бүтэн шалгалтад гурван plugin бүгд ажилласан.
+Хүний review нь Хэсэг 3-т хийгдэнэ. Percent үйлдлийн улаан → ногоон
+CI туршилт Хэсэг 4-т хийгдэнэ.
+
+## Хэсэг 3 — review
+
+[PR #1](https://github.com/B232270013/lab15/pull/1)-ийг checklist-ийн зургаан
+чиглэлээр AI шалгасан. Бүрэн гаралт `review-ai.md`-д хадгалагдсан.
+Функциональ алдаа батлагдаагүй; BVA тестийн хоёр дутуу тохиолдол илэрсэн.
+[AI-ийн inline review](https://github.com/B232270013/lab15/pull/1#pullrequestreview-6429351824)
+PR дээр нийтлэгдсэн. Нэмсэн хоёр тесттэй локал бүтэн шалгалт амжилттай:
+Checkstyle 0 зөрчил, 15 тест, JaCoCo босго давсан
+(`results/mvn-verify-review.txt`).
+
+| Олдвор | Checklist-ийн чиглэл | Бэлдсэн засвар / авторын шийдвэр |
+| --- | --- | --- |
+| multiply-ийн int overflow тестгүй | Tests / Correctness | MAX_VALUE * 2 болон MIN_VALUE * -1 тест нэмсэн; автор зөвшөөрсөн, тестээр зассан. |
+| divide(MIN_VALUE, -1) тестгүй | Tests / Correctness | Java int overflow-ийн үр дүнг шалгах тест нэмсэн; автор зөвшөөрсөн, тестээр зассан. |
+
+Автор AI-ийн хоёр саналыг чатад зөвшөөрсөн. Засвар болон review тайлангийн
+commit мессежийг `heseg 3` гэж баталсан. Удирдамжид шаардсан тусдаа хүний
+хоёр inline сэтгэгдэл болон merge хараахан дуусаагүй.

@@ -79,3 +79,22 @@ Failures: 0, Errors: 0, Skipped: 0; `All coverage checks have been met`,
 `BUILD SUCCESS`. Бүтэн шалгалтад гурван plugin бүгд ажилласан.
 Хүний review нь Хэсэг 3-т хийгдэнэ. Percent үйлдлийн улаан → ногоон
 CI туршилт Хэсэг 4-т хийгдэнэ.
+
+## Хэсэг 3 — review
+
+[PR #1](https://github.com/B232270013/lab15/pull/1)-ийг checklist-ийн зургаан
+чиглэлээр AI шалгасан. Бүрэн гаралт `review-ai.md`-д хадгалагдсан.
+Функциональ алдаа батлагдаагүй; BVA тестийн хоёр дутуу тохиолдол илэрсэн.
+[AI-ийн inline review](https://github.com/B232270013/lab15/pull/1#pullrequestreview-6429351824)
+PR дээр нийтлэгдсэн. Нэмсэн хоёр тесттэй локал бүтэн шалгалт амжилттай:
+Checkstyle 0 зөрчил, 15 тест, JaCoCo босго давсан
+(`results/mvn-verify-review.txt`).
+
+| Олдвор | Checklist-ийн чиглэл | Бэлдсэн засвар / авторын шийдвэр |
+| --- | --- | --- |
+| multiply-ийн int overflow тестгүй | Tests / Correctness | MAX_VALUE * 2 болон MIN_VALUE * -1 тест нэмсэн; автор зөвшөөрсөн, тестээр зассан. |
+| divide(MIN_VALUE, -1) тестгүй | Tests / Correctness | Java int overflow-ийн үр дүнг шалгах тест нэмсэн; автор зөвшөөрсөн, тестээр зассан. |
+
+Автор AI-ийн хоёр саналыг чатад зөвшөөрсөн. Засвар болон review тайлангийн
+commit мессежийг `heseg 3` гэж баталсан. Удирдамжид шаардсан тусдаа хүний
+хоёр inline сэтгэгдэл болон merge хараахан дуусаагүй.

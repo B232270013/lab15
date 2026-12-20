@@ -52,6 +52,12 @@ class CalculatorTest {
     }
 
     @Test
+    void multiplyPreservesJavaOverflow() {
+        assertEquals(-2, calc.multiply(Integer.MAX_VALUE, 2));
+        assertEquals(Integer.MIN_VALUE, calc.multiply(Integer.MIN_VALUE, -1));
+    }
+
+    @Test
     void dividePositive() {
         assertEquals(5, calc.divide(10, 2));
     }
@@ -77,6 +83,11 @@ class CalculatorTest {
     void divideByOnePreservesBoundaries() {
         assertEquals(Integer.MAX_VALUE, calc.divide(Integer.MAX_VALUE, 1));
         assertEquals(Integer.MIN_VALUE, calc.divide(Integer.MIN_VALUE, 1));
+    }
+
+    @Test
+    void dividePreservesJavaOverflow() {
+        assertEquals(Integer.MIN_VALUE, calc.divide(Integer.MIN_VALUE, -1));
     }
 
     @Test

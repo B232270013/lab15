@@ -117,4 +117,50 @@ PR #1-ийн хүний inline review merge-ээс өмнө хийгдээгүй
 [байрлал](https://github.com/B232270013/lab15/pull/2#discussion_r4992317825),
 [inline сэтгэгдэл](https://github.com/B232270013/lab15/pull/2#discussion_r4992319465),
 [commit-ийн нэр](https://github.com/B232270013/lab15/pull/2#discussion_r4992320866).
-PR #2 одоогоор нээлттэй. Хэсэг 4-ийн percent туршилтын PR тусдаа үүснэ.
+PR #2 нь 2026-12-20-ны 17:40:39 (Asia/Ulaanbaatar)-д merge болсон
+(merge commit: `5053a9d`). Хэсэг 4-ийн percent туршилт PR #3-т хадгалагдана.
+
+## Хэсэг 4 — улаан → ногоон CI
+
+[PR #3](https://github.com/B232270013/lab15/pull/3) нь удирдамжийн PR #2-ын
+percent туршилт юм. Тайлангийн нэмэлт PR #2 орсон тул дугаар өөр болсон.
+`percentOf(a, b)` нь `a * 100.0 / b` тооцоолж, `b == 0` үед `0.0` буцаана.
+Үндсэн дөрвөн үйлдлийн int гэрээ хэвээр; percentOf double тооцоололтой.
+
+| Үе шат | Commit | Локал үр дүн | GitHub нотолгоо |
+| --- | --- | --- | --- |
+| Зориуд муу хэв маяг | `98f588a` — `heseg 4 checkstyle` | Checkstyle 6 зөрчил | [Улаан CI](https://github.com/B232270013/lab15/actions/runs/50610242539) |
+| Зөвхөн хэв маягийн засвар | `f2e38f4` — `heseg 4 coverage` | Checkstyle 0; 15 тест амжилттай; хамралт 70% | [Улаан CI](https://github.com/B232270013/lab15/actions/runs/50616530011) |
+| Percent-ийн тестүүд | Дөрвөн тест нэмсэн хувилбар | Checkstyle 0; 19 тест; LINE 10/10; BRANCH 4/4; BUILD SUCCESS | [PR-ийн Checks](https://github.com/B232270013/lab15/pull/3/checks) |
+
+Эхний build-ийн гол мөр:
+
+```text
+You have 6 Checkstyle violations.
+```
+
+MethodName нэг, NeedBraces нэг, WhitespaceAround дөрвөн зөрчил гарсан.
+Хоёр дахь build-ийн гол мөр:
+
+```text
+lines covered ratio is 0.70, but expected minimum is 0.80
+```
+
+Checkstyle validate шатанд ажилладаг тул эхний build нь test болон verify
+шатанд хүрээгүй; иймээс эхний логт JaCoCo ажиллаагүй. Хэв маягийг зассаны
+дараа 15 тест бүгд амжилттай боловч шинэ percentOf-ийн гурван мөр тестгүй
+байсан тул JaCoCo verify шатанд build-ийг зогсоосон. Эцсийн дөрвөн тест нь
+бутархай хувь, 100%-аас их хувь, тэг хуваарь, сөрөг тоо, тэг хүртвэр,
+int-ийн хязгаарын утгуудыг хамарсан. Бодит гаралтууд
+`results/pr2-1-checkstyle.txt`, `results/pr2-2-coverage.txt`,
+`results/pr2-3-green.txt`-д хадгалагдсан.
+
+## Дүгнэлт
+
+Review нь ногоон CI-тай кодод ч int overflow-ийн гэрээг хамгаалах тест дутууг илрүүлсэн.
+Шугамын хамралт дангаараа хязгаарын бүх утгыг шалгасан гэсэн баталгаа биш байв.
+Хүний review нь merge мэдээллийн байрлал, inline сэтгэгдлийн төлөв, commit-ийн нэрийг тодруулах шаардлагыг илрүүлсэн.
+Checkstyle зургаан хэв маягийн зөрчлийг build-ийн эхний шатанд автоматаар барьсан.
+JaCoCo нь 15 тест бүгд амжилттай байсан ч тестгүй нэмэгдсэн кодоос болж хамралт буурсныг барьсан.
+Өөрчлөлтийг гурван жижиг commit-д хувааснаар аль засвар ямар хаалгад нөлөөлснийг Checks түүхээс ялгаж харах боломжтой болсон.
+PR #1-ийг хүний review-ээс өмнө merge хийсэн алдаа нь review → ногоон CI → merge дарааллыг баримтлах шаардлагыг харуулсан.

@@ -77,8 +77,7 @@ overflow дүрэм үйлчилнэ. Эерэг, сөрөг, тэг, тасла
 `results/mvn-verify-pr1.txt`: Checkstyle 0 зөрчил, Tests run: 13,
 Failures: 0, Errors: 0, Skipped: 0; `All coverage checks have been met`,
 `BUILD SUCCESS`. Бүтэн шалгалтад гурван plugin бүгд ажилласан.
-Хүний review нь Хэсэг 3-т хийгдэнэ. Percent үйлдлийн улаан → ногоон
-CI туршилт Хэсэг 4-т хийгдэнэ.
+Percent үйлдлийн улаан → ногоон CI туршилт Хэсэг 4-т хийгдэнэ.
 
 ## Хэсэг 3 — review
 
@@ -96,5 +95,26 @@ Checkstyle 0 зөрчил, 15 тест, JaCoCo босго давсан
 | divide(MIN_VALUE, -1) тестгүй | Tests / Correctness | Java int overflow-ийн үр дүнг шалгах тест нэмсэн; автор зөвшөөрсөн, тестээр зассан. |
 
 Автор AI-ийн хоёр саналыг чатад зөвшөөрсөн. Засвар болон review тайлангийн
-commit мессежийг `heseg 3` гэж баталсан. Удирдамжид шаардсан тусдаа хүний
-хоёр inline сэтгэгдэл болон merge хараахан дуусаагүй.
+commit нь `67ec5c8` — `heseg 3`.
+
+PR #1 нь 2026-12-20-ны 17:26:20 (Asia/Ulaanbaatar)-д merge болсон.
+Merge commit: `98f11c2` — `Merge pull request #1 from B232270013/feature/multiply-divide`.
+PR #1-ийн хүний inline review merge-ээс өмнө хийгдээгүй тул уг PR дээр
+удирдамжийн review → merge дараалал хангагдаагүй.
+
+Тайлангийн шинэчлэлтийг [PR #2](https://github.com/B232270013/lab15/pull/2)-оор
+нээсэн. Commit: `44b3635` — `heseg 3`. Автор `B232270013` нь
+2026-12-20-ны 17:36:35 (Asia/Ulaanbaatar)-д гурван inline сэтгэгдэлтэй
+өөрийн review-г `Comment` хэлбэрээр нийтэлсэн.
+
+| Хүний review-ийн олдвор | Checklist-ийн чиглэл | Бэлдсэн засвар |
+| --- | --- | --- |
+| Merge-ийн мэдээлэл Хэсэг 2-т орсон | Readability / Process | Merge болсон огноо, commit-ийг Хэсэг 3 руу шилжүүлсэн. |
+| Inline сэтгэгдлийн төлөвийг тодруулах | Process | PR #1-ийн merge-ээс өмнөх төлөв болон PR #2-ын шинэ review-г огноотой нь тэмдэглэсэн. |
+| Commit-ийн нэр дутуу | Process | Тестийн засвар, тайлангийн commit болон merge commit-ийн нэрүүдийг нэмсэн. |
+
+Хүний review-ийн сэтгэгдлүүд:
+[байрлал](https://github.com/B232270013/lab15/pull/2#discussion_r4992317825),
+[inline сэтгэгдэл](https://github.com/B232270013/lab15/pull/2#discussion_r4992319465),
+[commit-ийн нэр](https://github.com/B232270013/lab15/pull/2#discussion_r4992320866).
+PR #2 одоогоор нээлттэй. Хэсэг 4-ийн percent туршилтын PR тусдаа үүснэ.
